@@ -16,12 +16,14 @@ Three layers, one problem:
 
 ## Status
 
+## Status
+
 | Part | Status |
 |---|---|
 | Phase 0: synthetic corpus, traps list, core golden set | Done |
-| RAG (ingestion, grounding, access control, evals, service) | In progress (ingestion, grounding, verified answers and access control done, gate G1 met; evals in CI, review queue, service wrapper, container and tracing done, gate G3 met) |
+| RAG (ingestion, grounding, access control, evals, service) | In progress (ingestion, grounding, verified answers and access control done, gate G1 met; evals in CI, review queue, service wrapper, container and tracing done, gate G3 met; failure drills 12 of 12, hidden-instruction guard measured, write kill switch proved on the real database, light load test and runbook done) |
 | MCP server | In progress (read tools, masking, fixed role, write tools, privacy tools, accessibility tool, policy server, resource and prompt, attack harness and Inspector evidence done) |
-| Multi-agent desk | In progress (triage, billing and privacy agents built and running in shadow mode, 27 desk cases end to end, the human gate shown through the handler on the real database; evidence for G4 and G5 recorded, scorecard G6 still to do) |
+| Multi-agent desk | In progress (triage, billing and privacy agents built and running in shadow mode, 27 desk cases end to end, the human gate shown through the handler on the real database; every desk fault ends in fixed words and a hand-off; evidence for G4 and G5 recorded, scorecard G6 still to do) |
 
 Target for the first version (AOP v1): 30 November 2026. The plan is gate-based: G1 (RAG foundation), G2 (MCP attack harness), G3 (RAG eval in CI and review queue), G4 and G5 (desk and human gate), G6 (one scorecard across all three).
 
