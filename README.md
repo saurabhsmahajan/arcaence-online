@@ -16,8 +16,6 @@ Three layers, one problem:
 
 ## Status
 
-## Status
-
 | Part | Status |
 |---|---|
 | Phase 0: synthetic corpus, traps list, core golden set | Done |
