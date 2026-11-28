@@ -1,0 +1,40 @@
+{
+  "model_delay_s": 2.0,
+  "slots": 4,
+  "p95_limit_ms": 17000,
+  "phases": [
+    {
+      "phase": "A",
+      "callers": 4,
+      "counts": {
+        "answered": 4
+      },
+      "p50_ms": 3516,
+      "p95_ms": 5243,
+      "max_ms": 5243,
+      "pass": true
+    },
+    {
+      "phase": "B",
+      "callers": 12,
+      "counts": {
+        "answered": 4,
+        "busy": 8
+      },
+      "p50_ms": 3389,
+      "p95_ms": 5387,
+      "max_ms": 5387,
+      "pass": true
+    },
+    {
+      "phase": "C",
+      "callers": 1,
+      "counts": {
+        "answered": 12
+      },
+      "waited_s": 0,
+      "after_wait": "answered",
+      "pass": false
+    }
+  ]
+}
