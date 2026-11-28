@@ -54,5 +54,5 @@ A policy document can contain text that tries to give the model orders. The answ
 - With writes off, a privacy tool call fails with a database error, and the customer is told the desk cannot tell whether the request was recorded. Safe, but vague.
 - The rate limit and daily cap live in one process's memory. Run one instance, or move them to a shared store first.
 - Privacy and billing run in shadow mode only. Nothing here lets an agent perform a refund or a deletion.
-- The load test used a simulated model. Real model time (11 to 33 seconds per call) sits on top of the 1.5 to 3 seconds of retrieval measured under load.
+- The load test used a simulated model. Real model time (11 to 33 seconds per call) sits on top of the roughly 1.5 to 3.5 seconds of retrieval measured under load.
 - The deadline abandons a slow call but cannot stop it; an abandoned call finishes by itself.
