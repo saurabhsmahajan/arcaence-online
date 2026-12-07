@@ -176,9 +176,31 @@ def load_pdf_ocr(path: Path) -> list[Unit]:
     return units
 
 
+# A page with less typed text than this is treated as a picture and read with OCR
+MIN_PAGE_CHARS = 40
+
+
 def load_pdf_auto(path: Path) -> list[Unit]:
-    units = load_pdf_text(path)
-    return units if units else load_pdf_ocr(path)
+    """Decide page by page: use the typed text, or OCR the page if there is none."""
+    reader = PdfReader(str(path))
+    pdf = None
+    units: list[Unit] = []
+    for i, page in enumerate(reader.pages):
+        text = (page.extract_text() or "").strip()
+        if len(text) >= MIN_PAGE_CHARS:
+            units.append(Unit(text=text, page=i + 1))
+            continue
+        pdf = pdf or pdfium.PdfDocument(str(path))
+        img = pdf[i].render(scale=300 / 72).to_pil()
+        ocr = _ocr_image(img)
+        if len(ocr) > len(text):
+            print(f"  [OCR used for page {i + 1} of {path.name}]")
+            units.append(Unit(text=ocr, page=i + 1, is_ocr=True))
+        elif text:
+            units.append(Unit(text=text, page=i + 1))
+        else:
+            print(f"  [WARNING: no text read from page {i + 1} of {path.name}]")
+    return units
 
 
 def load_image_ocr(path: Path) -> list[Unit]:

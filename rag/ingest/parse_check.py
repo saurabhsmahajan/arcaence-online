@@ -1,0 +1,30 @@
+"""Parse and chunk the v2 corpus for hand-checking. No database, no model calls."""
+import csv
+from pathlib import Path
+from types import SimpleNamespace
+
+from ingest.chunk import chunk_record
+from ingest.loaders import LOADERS
+
+CORPUS = Path(__file__).resolve().parents[2] / "corpus_v2"
+OUT = CORPUS / "parsed"
+
+
+def main() -> None:
+    OUT.mkdir(exist_ok=True)
+    with open(CORPUS / "manifest.csv", newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    for row in rows:
+        units = LOADERS[row["file_format"]](CORPUS / row["path"])
+        chunks = chunk_record(SimpleNamespace(doc_id=row["doc_id"], units=units))
+        blocks = [
+            f"--- chunk {c.chunk_index} | clause={c.clause_id} | page={c.page} | ocr={c.is_ocr}\n{c.content}"
+            for c in chunks
+        ]
+        (OUT / f"{row['doc_id']}.txt").write_text("\n\n".join(blocks) + "\n", encoding="utf-8")
+        numbered = sum(1 for c in chunks if c.clause_id)
+        print(f"{row['doc_id']:18} chunks={len(chunks):3} with_clause_id={numbered:3}")
+
+
+if __name__ == "__main__":
+    main()

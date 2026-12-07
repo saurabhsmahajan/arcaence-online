@@ -1,0 +1,6 @@
+tenant_id,doc_id,path,source_type,file_format,version,status,authority_rank,effective_date
+arcaence,payout_policy,official/11_creator_payout_policy_v1.pdf,official,pdf,1.0,approved,1,2026-09-01
+arcaence,api_limits,official/12_api_usage_limits_v1.pdf,official,pdf,1.0,approved,1,2026-09-01
+arcaence,support_policy,official/13_support_service_policy_v1.pdf,official,pdf,1.0,approved,1,2026-09-01
+arcaence,payout_limits,official/14_payout_limits_by_currency.xlsx,official,xlsx,1.0,approved,1,2026-09-01
+arcaence,retention_policy,official/15_data_retention_policy_v1.docx,official,docx,1.0,approved,1,2026-09-01
