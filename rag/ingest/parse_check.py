@@ -15,7 +15,10 @@ def main() -> None:
     with open(CORPUS / "manifest.csv", newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     for row in rows:
-        units = LOADERS[row["file_format"]](CORPUS / row["path"])
+        options = {}
+        if row.get("header_rows"):  # spreadsheets: which rows hold the column names
+            options["header_rows"] = tuple(int(n) for n in row["header_rows"].split(";"))
+        units = LOADERS[row["file_format"]](CORPUS / row["path"], **options)
         chunks = chunk_record(SimpleNamespace(doc_id=row["doc_id"], units=units))
         blocks = [
             f"--- chunk {c.chunk_index} | clause={c.clause_id} | page={c.page} | ocr={c.is_ocr}\n{c.content}"

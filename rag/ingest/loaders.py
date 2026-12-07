@@ -131,6 +131,15 @@ def load_xlsx(path: Path, header_rows: tuple[int, ...] = (3, 4)) -> list[Unit]:
                     for cell in row:
                         cell.value = value
 
+        # A heading is a word. A number here means header_rows points at data: stop.
+        for r in header_rows:
+            numbers = [c.value for c in ws[r] if isinstance(c.value, (int, float))]
+            if numbers:
+                raise ValueError(
+                    f"{path.name}, sheet '{ws.title}': row {r} is declared as a heading "
+                    f"but holds numbers {numbers}. Set header_rows in the manifest."
+                )
+
         # one label per column, e.g. "Monthly EUR"
         labels = {}
         for col in range(2, ws.max_column + 1):
