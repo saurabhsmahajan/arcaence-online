@@ -1,0 +1,29 @@
+id,required,top8,recall@5,precision@5,mrr@5,ndcg@5,all_found@5,recall@8,precision@8,mrr@8,ndcg@8,all_found@8,recall_with_xref,all_found_with_xref,chunks_sent,chars_sent,search_ms,xref_ms
+Q01,tos_v3 2.2,tos_v3 2.2; tos_v3 2.1; tos_v3 2.3; tos_v3 3.3; consumer_act 3.3; consumer_act 3.2; tos_v3 2.4; schedule_ab_v3 B.1,1.0,0.2,1.0,1.0,1,1.0,0.125,1.0,1.0,1,1.0,1,8,1002,1985.5,0.1
+Q02,tos_v3 2.2; tos_v3 2.3,tos_v3 2.2; tos_v3 2.3; consumer_act 3.3; consumer_act 3.2; schedule_ab_v3 B.1; tos_v3 6.3; tos_v3 3.7; schedule_ab_v3 B.3,1.0,0.4,1.0,1.0,1,1.0,0.25,1.0,1.0,1,1.0,1,8,1031,1843.1,0.1
+Q03,tos_v3 2.4,tos_v3 2.4; tos_v3 2.1; tos_v3 2.2; tos_v3 2.3; schedule_ab_v3 B.3; tos_v3 3.7; consumer_act 3.3; consumer_act 3.2,1.0,0.2,1.0,1.0,1,1.0,0.125,1.0,1.0,1,1.0,1,8,912,2769.1,0.1
+Q04,tos_v3 2.3,tos_v3 2.3; tos_v3 2.2; consumer_act 3.3; tos_v3 3.3; schedule_ab_v3; tos_v3 6.4; schedule_ab_v3 B.1; tos_v3 4.3,1.0,0.2,1.0,1.0,1,1.0,0.125,1.0,1.0,1,1.0,1,8,1190,1738.5,0.1
+Q05,tos_v3 2.3,tos_v3 2.3; consumer_act 3.3; consumer_act 3.2; tos_v3 2.4; tos_v3 3.7; tos_v3 3.3; tos_v3 2.2; tos_v3 2.1,1.0,0.2,1.0,1.0,1,1.0,0.125,1.0,1.0,1,1.0,1,8,1003,1841.2,0.1
+Q06,tos_v3 3.4; tos_v3 3.5,tos_v3 3.4; tos_v3 3.6; tos_v3 3.7; tos_v3 3.1; schedule_ab_v3; tos_v3 3.5; tos_v3 1.4; tos_v3 3.9,0.5,0.2,1.0,0.6131,0,1.0,0.25,1.0,0.8316,1,1.0,1,8,1254,2048.7,0.4
+Q07,tos_v3 3.5; tos_v3 3.6,tos_v3 3.6; tos_v3 3.4; tos_v3 3.7; schedule_ab_v3 B.1; tos_v3 3.9; schedule_ab_v3; tos_v3 3.3; tos_v3 1.4,0.5,0.2,1.0,0.6131,0,0.5,0.125,1.0,0.6131,0,1.0,1,9,1444,2353.7,1841.9
+Q08,tos_v3 3.7,tos_v3 3.7; tos_v3 2.2; consumer_act 3.2; tos_v3 2.3; schedule_ab_v3 B.3; consumer_act 3.3; schedule_ab_v3 B.1; tos_v3 7.2,1.0,0.2,1.0,1.0,1,1.0,0.125,1.0,1.0,1,1.0,1,8,992,1542.4,0.1
+Q13,tos_v3 3.2,tos_v3 3.2; tos_v3 3.3; tos_v3 3.8; tos_v3 3.7; tos_v3 3.6; tos_v3 3.4; tos_v3 3.9; consumer_act 3.1,1.0,0.2,1.0,1.0,1,1.0,0.125,1.0,1.0,1,1.0,1,9,1427,2042.1,2150.7
+Q14,tos_v3 3.8,tos_v3 3.8; tos_v3 3.7; tos_v3 3.3; tos_v3 4.2; consumer_act 3.1; tos_v3 3.2; tos_v3 3.6; tos_v3 3.4,1.0,0.2,1.0,1.0,1,1.0,0.125,1.0,1.0,1,1.0,1,9,1503,2252.8,2150.4
+Q15,tos_v3 3.9,tos_v3 3.9; tos_v3 3.4; consumer_act 3.3; schedule_ab_v3 B.3; schedule_ab_v3 B.1; schedule_ab_v3; tos_v3 3.6; tos_v3 3.5,1.0,0.2,1.0,1.0,1,1.0,0.125,1.0,1.0,1,1.0,1,8,1210,1740.4,0.1
+Q16,tos_v3 4.3; schedule_ab_v3 B.1,tos_v3 4.3; tos_v3 4.2; schedule_ab_v3 B.1; tos_v3 4.4; schedule_ab_v3 B.3; schedule_ab_v3 B.2; tos_v3 4.5; tos_v3 4.1,1.0,0.4,1.0,0.9197,1,1.0,0.25,1.0,0.9197,1,1.0,1,8,984,2048.8,0.1
+Q17,tos_v3 4.4; schedule_ab_v3 B.2,schedule_ab_v3 B.2; schedule_ab_v3; tos_v3 4.4; schedule_ab_v3 B.3; tos_v3; tos_v3 4.2; tos_v3 4.3; tos_v3 6.4,1.0,0.4,1.0,0.9197,1,1.0,0.25,1.0,0.9197,1,1.0,1,8,1217,2047.3,0.1
+Q18,tos_v3 4.5; schedule_ab_v3 B.3,schedule_ab_v3 B.3; tos_v3 4.4; tos_v3 4.5; schedule_ab_v3 B.2; tos_v3 4.3; tos_v3 4.2; tos_v3 4.1; schedule_ab_v3 B.1,1.0,0.4,1.0,0.9197,1,1.0,0.25,1.0,0.9197,1,1.0,1,8,984,2149.4,0.1
+Q19,tos_v3 4.2,tos_v3 4.2; tos_v3 3.8; tos_v3 6.2; tos_v3 4.1; tos_v3 6.1; tos_v3 3.7; schedule_ab_v3 B.1; schedule_ab_v3 B.3,1.0,0.2,1.0,1.0,1,1.0,0.125,1.0,1.0,1,1.0,1,8,943,2150.9,0.1
+Q20,tos_v3 5.2,tos_v3 5.2; tos_v3 5.4; tos_v3 5.1; schedule_ab_v3 B.2; tos_v3 5.3; tos_v3 2.2; tos_v3 1.2; tos_v3 4.4,1.0,0.2,1.0,1.0,1,1.0,0.125,1.0,1.0,1,1.0,1,8,1010,1843.2,0.1
+Q21,tos_v3 5.3,tos_v3; schedule_ab_v3; tos_v3 5.3; tos_v3 6.4; tos_v3 3.2; tos_v3 3.9; tos_v3 2.2; tos_v3 3.3,1.0,0.2,0.3333,0.5,1,1.0,0.125,0.3333,0.5,1,1.0,1,8,1180,2047.9,0.1
+Q22,tos_v3 6.4,tos_v3 6.4; tos_v3 6.2; tos_v3 6.1; schedule_ab_v3 B.2; consumer_act 3.1; consumer_act 3.2; schedule_ab_v3; tos_v3 6.3,1.0,0.2,1.0,1.0,1,1.0,0.125,1.0,1.0,1,1.0,1,8,1099,1842.6,0.1
+Q23,tos_v3 6.3,tos_v3 6.3; tos_v3 2.2; tos_v3 2.3; tos_v3 3.7; tos_v3 3.3; tos_v3 2.1; consumer_act 3.2; tos_v3 2.4,1.0,0.2,1.0,1.0,1,1.0,0.125,1.0,1.0,1,1.0,1,8,1046,2355.4,0.1
+Q24,tos_v3 6.2; tos_v3 4.4,tos_v3 6.2; tos_v3 6.3; tos_v3 4.4; tos_v3 3.8; schedule_ab_v3 B.2; tos_v3 6.1; tos_v3 3.7; tos_v3 5.3,1.0,0.4,1.0,0.9197,1,1.0,0.25,1.0,0.9197,1,1.0,1,8,1052,2047.9,0.1
+Q25,tos_v3 7.2,tos_v3 7.2; tos_v3 7.1; tos_v3 3.2; tos_v3 3.6; tos_v3 3.3; tos_v3 3.7; tos_v3 3.4; tos_v3 1.4,1.0,0.2,1.0,1.0,1,1.0,0.125,1.0,1.0,1,1.0,1,9,1413,1943.9,1845.6
+Q28,tos_v3 2.2,tos_v3 2.2; tos_v3 2.1; consumer_act 3.3; tos_v3 2.3; tos_v3 3.3; tos_v3 3.7; tos_v3 2.4; tos_v3 6.3,1.0,0.2,1.0,1.0,1,1.0,0.125,1.0,1.0,1,1.0,1,8,1028,2456.8,0.1
+Q31,tos_v3 3.3,tos_v3 3.3; tos_v3 2.2; consumer_act 3.3; consumer_act 3.2; tos_v3 2.3; tos_v3 3.7; tos_v3 3.2; tos_v3 6.3,1.0,0.2,1.0,1.0,1,1.0,0.125,1.0,1.0,1,1.0,1,8,1128,1945.1,0.1
+Q32,tos_v3 3.5,tos_v3 3.4; tos_v3 3.5; tos_v3 3.6; tos_v3 7.2; tos_v3 3.9; schedule_ab_v3 B.3; schedule_ab_v3; tos_v3 3.7,1.0,0.2,0.5,0.6309,1,1.0,0.125,0.5,0.6309,1,1.0,1,8,1215,2046.6,0.1
+Q36,tos_v3 4.4; schedule_ab_v3 B.2,tos_v3 4.4; schedule_ab_v3 B.3; tos_v3 6.3; schedule_ab_v3 B.2; tos_v3 4.3; tos_v3 2.3; tos_v3 4.2; tos_v3 6.2,1.0,0.4,1.0,0.8772,1,1.0,0.25,1.0,0.8772,1,1.0,1,8,1148,2253.5,0.1
+Q37,tos_v3 2.2,tos_v3 2.2; tos_v3 2.3; consumer_act 3.3; consumer_act 3.2; tos_v3 3.3; schedule_ab_v3 B.1; tos_v3 2.1; tos_v3 3.7,1.0,0.2,1.0,1.0,1,1.0,0.125,1.0,1.0,1,1.0,1,8,1058,2150.7,0.1
+Q38,tos_v3 3.4; tos_v3 3.5; tos_v3 3.6,tos_v3 3.6; tos_v3 3.4; tos_v3 3.1; tos_v3 1.4; tos_v3 3.5; schedule_ab_v3; schedule_ab_v3 B.1; tos_v3 3.9,1.0,0.6,1.0,0.9469,1,1.0,0.375,1.0,0.9469,1,1.0,1,8,1253,1842.5,0.1
+Q40,tos_v3 5.2; tos_v3 5.3,tos_v3 5.2; tos_v3 6.3; tos_v3 3.7; tos_v3 4.4; schedule_ab_v3 B.2; tos_v3 5.3; tos_v3 5.4; tos_v3 2.2,0.5,0.2,1.0,0.6131,0,1.0,0.25,1.0,0.8316,1,1.0,1,8,1151,1944.5,0.1
