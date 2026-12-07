@@ -189,6 +189,55 @@ def load_pdf_ocr(path: Path) -> list[Unit]:
 MIN_PAGE_CHARS = 40
 
 
+EDGE_LINES = 3  # how far from the top or bottom a running header or footer can sit
+MIN_RUNNING_CHARS = 20  # short repeats are often table cells, so they are never removed
+CLAUSE_START = re.compile(r"^\s*(\d+(\.\d+)+|[A-Z]\.\d+)\s")
+
+
+def _shape(line: str) -> str:
+    """'Page 1 of 2' and 'Page 2 of 2' have the same shape."""
+    return re.sub(r"\d+", "#", " ".join(line.split()))
+
+
+def remove_running_lines(units: list[Unit]) -> None:
+    """Drop lines that sit at the top or bottom of every typed page."""
+    typed = [u for u in units if not u.is_ocr]
+    if len(typed) < 2:
+        return
+
+    def edges(lines):
+        return set(range(len(lines))[:EDGE_LINES]) | set(range(len(lines))[-EDGE_LINES:])
+
+    pages = [u.text.splitlines() for u in typed]
+    shapes = [{_shape(lines[i]) for i in edges(lines)} for lines in pages]
+    repeated = {
+        s for s in set.intersection(*shapes)
+        if len(s) >= MIN_RUNNING_CHARS and re.search("[A-Za-z]", s)
+    }
+    if not repeated:
+        return
+    for unit, lines in zip(typed, pages):
+        drop = {i for i in edges(lines) if _shape(lines[i]) in repeated}
+        unit.text = "\n".join(l for i, l in enumerate(lines) if i not in drop).strip()
+    for shape in sorted(repeated):
+        print(f"  [removed running line: {shape[:60]}]")
+
+
+def stitch_pages(units: list[Unit]) -> None:
+    """If a page ends mid-sentence, move the next page's opening lines back to it."""
+    for previous, current in zip(units, units[1:]):
+        if previous.is_ocr or current.is_ocr or not previous.text:
+            continue
+        if previous.text.rstrip().endswith((".", "!", "?", ":")):
+            continue
+        lines = current.text.splitlines()
+        cut = next((i for i, l in enumerate(lines) if CLAUSE_START.match(l)), len(lines))
+        if cut:
+            previous.text = previous.text.rstrip() + "\n" + "\n".join(lines[:cut])
+            current.text = "\n".join(lines[cut:])
+            print(f"  [joined the start of page {current.page} to page {previous.page}]")
+
+
 def load_pdf_auto(path: Path) -> list[Unit]:
     """Decide page by page: use the typed text, or OCR the page if there is none."""
     reader = PdfReader(str(path))
@@ -209,7 +258,9 @@ def load_pdf_auto(path: Path) -> list[Unit]:
             units.append(Unit(text=text, page=i + 1))
         else:
             print(f"  [WARNING: no text read from page {i + 1} of {path.name}]")
-    return units
+    remove_running_lines(units)
+    stitch_pages(units)
+    return [u for u in units if u.text.strip()]
 
 
 def load_image_ocr(path: Path) -> list[Unit]:
