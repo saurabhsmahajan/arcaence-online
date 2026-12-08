@@ -16,6 +16,7 @@ def main() -> None:
         rows = list(csv.DictReader(f))
     total = 0
     by_status = {}
+    by_tenant = {}
     for row in rows:
         options = {}
         if row.get("header_rows"):  # spreadsheets: which rows hold the column names
@@ -29,11 +30,14 @@ def main() -> None:
         (OUT / f"{row['doc_id']}.txt").write_text("\n\n".join(blocks) + "\n", encoding="utf-8")
         numbered = sum(1 for c in chunks if c.clause_id)
         total += len(chunks)
+        by_tenant[row["tenant_id"]] = by_tenant.get(row["tenant_id"], 0) + len(chunks)
         by_status[row["status"]] = by_status.get(row["status"], 0) + len(chunks)
         print(f"{row['doc_id']:22} chunks={len(chunks):3} with_clause_id={numbered:3}")
     print(f"{'TOTAL':22} chunks={total:3}")
     for status, count in by_status.items():
         print(f"  {status:20} chunks={count:3}")
+    for tenant, count in by_tenant.items():
+        print(f"  tenant {tenant:13} chunks={count:3}")
 
 
 if __name__ == "__main__":
