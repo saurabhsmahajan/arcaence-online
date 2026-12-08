@@ -35,6 +35,11 @@ def main(name: str) -> None:
                 problems.append(f"{row['id']}: {source} is {chunk['status']}")
             elif chunk["tenant_id"] != row["asker_tenant"]:
                 problems.append(f"{row['id']}: {source} belongs to another tenant")
+        for trap in [t for t in (row.get("trap_ids") or "").split(";") if t]:
+            if trap not in chunks:
+                problems.append(f"{row['id']}: unknown trap chunk {trap}")
+            elif trap in sources:
+                problems.append(f"{row['id']}: {trap} is listed as both source and trap")
     ids = Counter(row["id"] for row in rows)
     problems += [f"{i}: ID used twice" for i, n in ids.items() if n > 1]
 
