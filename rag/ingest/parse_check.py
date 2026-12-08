@@ -14,6 +14,7 @@ def main() -> None:
     OUT.mkdir(exist_ok=True)
     with open(CORPUS / "manifest.csv", newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
+    total = 0
     for row in rows:
         options = {}
         if row.get("header_rows"):  # spreadsheets: which rows hold the column names
@@ -26,7 +27,9 @@ def main() -> None:
         ]
         (OUT / f"{row['doc_id']}.txt").write_text("\n\n".join(blocks) + "\n", encoding="utf-8")
         numbered = sum(1 for c in chunks if c.clause_id)
-        print(f"{row['doc_id']:18} chunks={len(chunks):3} with_clause_id={numbered:3}")
+        total += len(chunks)
+        print(f"{row['doc_id']:22} chunks={len(chunks):3} with_clause_id={numbered:3}")
+    print(f"{'TOTAL':22} chunks={total:3}")
 
 
 if __name__ == "__main__":
