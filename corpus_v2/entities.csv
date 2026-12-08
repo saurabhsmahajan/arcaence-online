@@ -1,0 +1,15 @@
+entity_id,name,pattern
+plan:starter,Starter plan,\bStarter\b
+plan:pro,Pro plan,\bPro\b
+plan:team,Team plan,\bTeam\b
+currency:eur,Euro,\bEUR\b
+currency:usd,US dollar,\bUSD\b
+currency:inr,Indian rupee,\bINR\b
+currency:gbp,Pound sterling,\bGBP\b
+currency:aed,UAE dirham,\bAED\b
+programme:affiliate,Affiliate Programme,(?i)\baffiliates?\b
+programme:reseller,Reseller Programme,(?i)\bresellers?\b
+programme:education,Education Partner Programme,(?i)\beducation partners?\b
+programme:referral,Referral Programme,(?i)\breferrals?\b
+role:creator,Creator,(?i)\bcreators?\b
+product:api,API,\bAPI\b

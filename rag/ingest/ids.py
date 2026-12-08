@@ -15,10 +15,6 @@ from ingest.loaders import LOADERS
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "corpus_v2" / "parsed" / "chunks.jsonl"
 
-# Named things we look for in the text. Document-level ones are declared in doc_entities.csv.
-TEXT_ENTITIES = [r"Starter", r"Pro", r"Team", r"EUR", r"USD", r"INR", r"GBP", r"AED", r"Creator", r"API"]
-
-
 def read_csv(path: Path) -> list[dict]:
     with open(path, newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
@@ -45,10 +41,20 @@ def local_id(chunk, row: dict, seen: Counter) -> str:
     return base
 
 
-def build() -> list[dict]:
-    extra = {}
+def load_entities() -> tuple[dict, dict]:
+    """entities.csv lists every named thing once. doc_entities.csv says what a document is about."""
+    patterns = {r["entity_id"]: re.compile(r["pattern"])
+                for r in read_csv(ROOT / "corpus_v2" / "entities.csv")}
+    declared: dict = {}
     for row in read_csv(ROOT / "corpus_v2" / "doc_entities.csv"):
-        extra.setdefault(row["doc_id"], []).append(row["entity"])
+        if row["entity_id"] not in patterns:
+            raise SystemExit(f"doc_entities.csv uses an unknown entity: {row['entity_id']}")
+        declared.setdefault(row["doc_id"], []).append(row["entity_id"])
+    return patterns, declared
+
+
+def build() -> list[dict]:
+    patterns, declared = load_entities()
 
     sources = [(ROOT / "corpus", r) for r in read_csv(ROOT / "corpus" / "manifest.csv")]
     sources += [(ROOT / "corpus_v2", r) for r in read_csv(ROOT / "corpus_v2" / "manifest.csv")]
@@ -64,7 +70,7 @@ def build() -> list[dict]:
         tenant = row.get("tenant_id") or "arcaence"  # version 1 files all belong to Arcaence
         seen: Counter = Counter()
         for c in chunks:
-            found = [e for e in TEXT_ENTITIES if re.search(rf"\b{e}\b", c.content)]
+            found = [i for i, pattern in patterns.items() if pattern.search(c.content)]
             records.append({
                 "stable_id": f"{tenant}:{c.doc_id}:{local_id(c, row, seen)}",
                 "tenant_id": tenant,
@@ -78,7 +84,7 @@ def build() -> list[dict]:
                 "section_ref": c.section_ref,
                 "page": c.page,
                 "is_ocr": c.is_ocr,
-                "entities": sorted(set(found + extra.get(c.doc_id, []))),
+                "entity_ids": sorted(set(found + declared.get(c.doc_id, []))),
                 "content_hash": hashlib.sha256(c.content.encode("utf-8")).hexdigest()[:12],
                 "content": c.content,
             })
@@ -96,7 +102,8 @@ def main() -> None:
     print(f"unique stable IDs   {len({r['stable_id'] for r in records})}")
     print(f"ID from clause no.  {sum(1 for r in records if r['clause_id'])}")
     print(f"ID from other rules {sum(1 for r in records if not r['clause_id'])}")
-    print(f"with entities       {sum(1 for r in records if r['entities'])}")
+    print(f"with entities       {sum(1 for r in records if r['entity_ids'])}")
+    print(f"entities in use     {len({e for r in records for e in r['entity_ids']})}")
     for tenant, n in Counter(r["tenant_id"] for r in records).items():
         print(f"  tenant {tenant:13} {n}")
 
