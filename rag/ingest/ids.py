@@ -53,8 +53,21 @@ def load_entities() -> tuple[dict, dict]:
     return patterns, declared
 
 
+def load_titles() -> dict:
+    """doc_titles.csv names every document, with the company in the name."""
+    return {r["doc_id"]: r["title"] for r in read_csv(ROOT / "corpus_v2" / "doc_titles.csv")}
+
+
+def context_line(title: str, section_ref: str | None) -> str:
+    """Where a chunk comes from. Skips the section when it only repeats the title."""
+    if section_ref and section_ref.lower() not in title.lower():
+        return f"{title} > {section_ref}"
+    return title
+
+
 def build() -> list[dict]:
     patterns, declared = load_entities()
+    titles = load_titles()
 
     sources = [(ROOT / "corpus", r) for r in read_csv(ROOT / "corpus" / "manifest.csv")]
     sources += [(ROOT / "corpus_v2", r) for r in read_csv(ROOT / "corpus_v2" / "manifest.csv")]
@@ -69,7 +82,11 @@ def build() -> list[dict]:
         chunks = chunk_record(SimpleNamespace(doc_id=row["doc_id"], units=units))
         tenant = row.get("tenant_id") or "arcaence"  # version 1 files all belong to Arcaence
         seen: Counter = Counter()
+        title = titles.get(row["doc_id"])
+        if not title:
+            raise SystemExit(f"doc_titles.csv has no title for: {row['doc_id']}")
         for c in chunks:
+            context = context_line(title, c.section_ref)
             found = [i for i, pattern in patterns.items() if pattern.search(c.content)]
             records.append({
                 "stable_id": f"{tenant}:{c.doc_id}:{local_id(c, row, seen)}",
@@ -86,7 +103,9 @@ def build() -> list[dict]:
                 "is_ocr": c.is_ocr,
                 "entity_ids": sorted(set(found + declared.get(c.doc_id, []))),
                 "content_hash": hashlib.sha256(c.content.encode("utf-8")).hexdigest()[:12],
-                "content": c.content,
+                "content": c.content,  # what we show and cite
+                "context": context,
+                "search_text": f"{context}\n{c.content}",  # what we embed and search
             })
     return records
 
@@ -104,8 +123,12 @@ def main() -> None:
     print(f"ID from other rules {sum(1 for r in records if not r['clause_id'])}")
     print(f"with entities       {sum(1 for r in records if r['entity_ids'])}")
     print(f"entities in use     {len({e for r in records for e in r['entity_ids']})}")
+    print(f"with context        {sum(1 for r in records if r['context'])}")
     for tenant, n in Counter(r["tenant_id"] for r in records).items():
         print(f"  tenant {tenant:13} {n}")
+    for r in records:
+        if r["stable_id"] == "arcaence:affiliate_terms:2.1":
+            print(f"\nexample search_text:\n{r['search_text']}")
 
 
 if __name__ == "__main__":

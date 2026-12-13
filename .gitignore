@@ -24,3 +24,6 @@ supabase/.temp/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Rebuilt by ingest.ids
+corpus_v2/parsed/
