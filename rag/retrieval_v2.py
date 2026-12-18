@@ -40,6 +40,15 @@ def search_v2(question, tenant_id, k=8):
                 "select tenant_id, stable_id, status, content, score "
                 "from search_policy_v2(%s::vector, %s)", (vec, k)).fetchall()
 
+def search_fts_v2(question, tenant_id, k=8):
+    """Same rows as search_v2, found by words instead of meaning. Also goes through a door."""
+    with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
+        with conn.transaction():
+            _as_company(conn, tenant_id)
+            return conn.execute(
+                "select tenant_id, stable_id, status, content, score "
+                "from search_fts_v2(%s, %s)", (question, k)).fetchall()
+
 
 def prices_v2(question, tenant_id):
     """(plan, billing, currency, price, note) rows for this company, narrowed by the question."""
