@@ -85,6 +85,7 @@ def compare(a_name, a_hits, b_name, b_hits):
 
 
 if __name__ == "__main__":
+    from bm25_v2 import search_bm25_v2
     from retrieval_v2 import search_fts_v2, search_v2
 
     def vector(question, tenant):
@@ -93,6 +94,14 @@ if __name__ == "__main__":
     def fulltext(question, tenant):
         return [row[1] for row in search_fts_v2(question, tenant, k=TOP)]
 
+    def bm25(question, tenant):
+        return [row[1] for row in search_bm25_v2(question, tenant, k=TOP)]
+
     v = run("vector search", vector)
     f = run("full-text search", fulltext)
-    compare("vector", v, "full-text", f)
+    b = run("BM25 search", bm25)
+    compare("vector", v, "BM25", b)
+    compare("full-text", f, "BM25", b)
+    anyone = [i for i in v if v[i] or f[i] or b[i]]
+    print(f"\nAt least one of the three found the right clause(s): {len(anyone)}/{len(v)}")
+    print("None of the three found it: " + " ".join(i for i in v if i not in anyone))
